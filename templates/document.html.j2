@@ -1,0 +1,10 @@
+{% extends 'layout.html.j2' %}
+
+{% block main %}
+<article class="wrap page">
+    <h1>{{ title }}</h1>
+    <div class="prose">
+        {{ body|markdown }}
+    </div>
+</article>
+{% endblock %}

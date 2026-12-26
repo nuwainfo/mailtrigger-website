@@ -1,0 +1,148 @@
+meta:
+  title: MailTrigger｜寄一封信，事情就辦好了
+  description: MailTrigger 是一個會做事的電子郵件信箱。它讀懂系統和客戶寄來的信，再依你的規則發通知、回信、轉寄，或啟動其他系統。
+
+hero:
+  title: [寄一封信，, 事情就辦好了。]
+  lead: MailTrigger 是一個會做事的電子郵件信箱。信寄進來，它會讀內容、判斷該怎麼處理，然後替你發通知、回信、轉寄，或啟動另一個系統。
+  start: 免費建立信箱
+  more: 看看怎麼接上
+  note: 免費方案每月 500 封信，附一個 @mailtrigger.app 信箱。
+
+map:
+  title: 選一封信，看它會到哪裡
+  description: 路線圖：信件從左側進入 MailTrigger，依規則沿著不同顏色的路線抵達聊天通知、轉寄信件、自動回信、其他系統，或只留下紀錄。
+  play: 播放
+  pause: 暫停
+  inbound: 信寄進來
+  rule: 規則
+  action: 動作
+  stations:
+    chat: {name: 聊天通知, detail: Telegram、Slack、Teams}
+    forward: {name: 轉寄信件, detail: 送到對的收件匣}
+    reply: {name: 自動回信, detail: 寄件人馬上有回音}
+    system: {name: 其他系統, detail: 透過網址呼叫}
+    log: {name: 只留紀錄, detail: 需要時再查}
+  letters:
+    - id: build
+      sender: Jenkins
+      subject: 第 401 次建置失敗
+      rule: 主旨有「建置失敗」
+      action: 查出這次改程式的人，直接通知本人
+      results: {system: 查到 Tim 和 Jolin, chat: Tim 和 Jolin 收到 Telegram}
+    - id: customer
+      sender: 客戶
+      subject: 請問月中可以升級方案嗎？
+      rule: 收件人是 support@
+      action: AI 讀完來信寫好回覆，同事也收到原信
+      results: {reply: 客戶收到回覆, forward: 客服同事收到原信}
+    - id: issue
+      sender: GitHub
+      subject: 付款頁面出現錯誤
+      rule: 主旨有「付款」
+      action: 轉寄給財務，同時發到她的 Telegram
+      results: {forward: 財務 Alice 收到信, chat: Alice 的 Telegram 響了}
+    - id: certificate
+      sender: Uptime
+      subject: 憑證將在 14 天後到期
+      rule: AI 判斷：明天到期才通知
+      action: 時間還早，先安靜記下來
+      results: {log: 記下一筆，今天不打擾}
+
+connect:
+  title: 會寄信的系統，都能接上
+  body:
+    - 監控工具、網站表單、ERP、NAS、你自己寫的小程式，多半都有「寄信通知」的設定。這個設定背後是 SMTP，也就是系統之間寄信的共通方式。
+    - 把寄信主機換成 MailTrigger，原本的系統照舊寄信，信一到就自動處理。
+  settings:
+    title: 你系統裡的寄信設定
+    rows:
+      - [主機, smtp.mailtrigger.app]
+      - [連接埠, '587']
+      - [加密, TLS]
+      - [帳號, alerts@example.com]
+      - [密碼, ••••••••••]
+  alternative: 想先試試看，從現有信箱設定自動轉寄到你的 @mailtrigger.app 信箱，效果一樣。
+
+concepts:
+  title: 三個詞，看懂整個產品
+  items:
+    - {name: 規則, term: Rule, question: '哪些信要處理？', answer: 看寄件人、收件人、主旨或內容。}
+    - {name: 動作, term: Action, question: '收到之後做什麼？', answer: 通知、轉寄、回信、呼叫系統，或交給 AI。}
+    - {name: 路線, term: Route, question: '整件事怎麼串起來？', answer: 一條路線把規則和動作接在一起，信符合規則就出發。}
+  example:
+    title: 一條路線長這樣
+    stops:
+      - {name: 主旨有「付款」, kind: 規則}
+      - {name: 轉寄給 Alice, kind: 動作}
+      - {name: 發到她的 Telegram, kind: 動作}
+  details:
+    - title: 規則可以很簡單，也可以很聰明
+      body: 用關鍵字或正規表示式比對，寫一段 JavaScript，或直接用一句話請 AI 判斷，例如「這封信是在抱怨帳號問題嗎？」
+    - title: 動作可以一站接一站
+      body: 前一個動作的結果，下一個動作直接拿來用。先查公司系統，再讓 AI 寫回覆，最後寄出，三站就完成。
+
+stories:
+  title: 已經在跑的路線
+  read: 看完整故事
+
+automate:
+  title: 程式和 AI 助理也能操作
+  api:
+    title: 一個請求，跑完整條路線
+    body: HTTP API 是程式之間溝通的網址介面。送出收件人和參數，MailTrigger 就套用你的範本寄出。參數也可以是給 AI 的指示，由它現場寫內容。
+    link: 看 API 文件
+  mcp:
+    title: 用說的，就能設定路線
+    body: MCP 是 AI 助理連接外部服務的共通介面。接上之後，你的 AI 助理可以建立規則、查看紀錄、寄信。
+    request: 主旨有「付款」的信，轉給 alice@example.com，也發到她的 Telegram。
+    steps: [建立規則：主旨有「付款」, 建立動作：轉寄、Telegram, 建立路線並啟用]
+    address: 連線網址
+    token: 用你的 API token 登入
+
+pricing:
+  title: 先免費跑起來，信多了再升級
+  period: 每月
+  tiers:
+    free: {name: Free, for: 試用和個人專案}
+    basic: {name: Basic, for: 小型團隊的通知}
+    pro: {name: Pro, for: 自動回信和定時檢查}
+    enterprise: {name: Enterprise, for: 大量信件和自訂程式}
+  rows:
+    emails: 每月信件
+    mailboxes: 信箱
+    retention: 紀錄保留
+    actions: 可用動作
+    background_jobs: 背景排程
+    support: 支援
+  units: {emails: '{} 封', mailboxes: '{} 個', retention: '{} 天'}
+  actions:
+    basic: SMTP、Telegram、Slack 等基本動作
+    advanced: 基本動作，加上自動回信和郵件中繼
+    all: 全部動作，包含自訂 WASM
+  included: 有
+  upgrade: 升級後可用
+  supports:
+    standard: 線上支援
+    priority: 優先支援
+    consultant: 專屬技術顧問
+  note: 背景排程會定時執行你的程式，適合「過了多久還沒恢復」這類檢查。WASM 是一種可上傳執行的程式格式，用 Python 或 C 都能編譯出來。
+
+faq:
+  title: 常見問題
+  items:
+    - q: 沒有自己的網域，可以用嗎？
+      a: 可以。註冊後就有一個「你的帳號@mailtrigger.app」信箱，馬上能收信和設定路線。
+    - q: 現在用的信箱怎麼辦？
+      a: 照常使用。MailTrigger 處理之後，會把信交回你原本的郵件服務，你在熟悉的收件匣繼續看信。
+    - q: 信件內容安全嗎？
+      a: 信件檔加密存放，動作跑完後自動刪除，內容只用來執行你設定的路線。詳細說明在<a href="/privacy/">隱私權政策</a>。
+    - q: AI 用的是哪一家？
+      a: 由你選擇。目前支援 OpenAI 和 OpenRouter，填入自己的 API key，再挑想用的模型。
+    - q: 怎麼確認設定正確？
+      a: 規則、動作、路線都有測試按鈕，每次執行也有逐步紀錄。測試會真的送出訊息，請先把收件人設成自己。
+
+finish:
+  title: 寄出你的第一封信
+  steps: [建立帳號，拿到信箱, 設定一條規則和一個動作, 寄信過去，看它抵達]
+  guide: 照著快速入門做

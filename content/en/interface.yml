@@ -1,0 +1,19 @@
+skip: Skip to main content
+nav: {connect: How it connects, stories: Use cases, pricing: Pricing, docs: Docs, blog: Stories, login: Log in, start: Start free, menu: Menu, language: Language}
+blog:
+  title: Stories
+  back: All stories
+  next: Read next
+footer:
+  about: MailTrigger is built and run by Nuwa Information in Taiwan.
+  company: Nuwa Information
+  terms: Terms of use
+  privacy: Privacy policy
+  support: Online support
+  status: Service status
+  feed: RSS feed
+missing:
+  title: Page not found
+  description: Find what you need from the home page or the docs.
+  body: The address may have changed. You can find what you need from the home page or the docs.
+  home: Go to the home page

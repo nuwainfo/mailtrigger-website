@@ -1,0 +1,7 @@
+/site/
+/.generated/
+/.wrangler/
+/node_modules/
+/tests/test-reports/
+__pycache__/
+*.pyc

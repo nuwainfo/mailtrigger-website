@@ -1,0 +1,175 @@
+{% extends 'layout.html.j2' %}
+{% from 'components.html.j2' import routeMap, routeStrip, storyRow %}
+
+{% block scripts %}
+    <script src="/static/js/route-map.js" type="module"></script>
+{% endblock %}
+
+{% block main %}
+<section class="hero">
+    <div class="wrap hero-opening">
+        <h1>{% for part in copy.hero.title %}<span>{{ part }}</span>{% if not loop.last %} {% endif %}{% endfor %}</h1>
+        <div class="hero-pitch">
+            <p class="lead">{{ copy.hero.lead }}</p>
+            <p class="actions">
+                <a class="button" id="heroSignup" href="{{ site.links.signup }}">{{ copy.hero.start }}</a>
+                <a class="textLink" href="#connect">{{ copy.hero.more }}</a>
+            </p>
+            <p class="note">{{ copy.hero.note }}</p>
+        </div>
+    </div>
+
+    <div class="mapPanel" id="letterJourney" role="group" aria-labelledby="mapTitle" aria-describedby="mapDescription">
+        <div class="wrap">
+            <div class="mapPanel-heading">
+                <h2 id="mapTitle">{{ copy.map.title }}</h2>
+                <button class="playButton" type="button" id="journeyPlayback" data-play="{{ copy.map.play }}" data-pause="{{ copy.map.pause }}" hidden>{{ copy.map.pause }}</button>
+            </div>
+            <p class="visuallyHidden" id="mapDescription">{{ copy.map.description }}</p>
+            <ul class="letters">
+                {% for letter in copy.map.letters %}
+                <li>
+                    <button class="letter" type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-letter="{{ letter.id }}" data-rule="{{ letter.rule }}" data-action="{{ letter.action }}" data-results="{{ letter.results|tojson|forceescape }}">
+                        <span class="letter-sender">{{ letter.sender }}</span>
+                        <span class="letter-subject">{{ letter.subject }}</span>
+                    </button>
+                </li>
+                {% endfor %}
+            </ul>
+            <dl class="decision" id="journeyDecision">
+                <div data-phase="rule"><dt>{{ copy.map.rule }}</dt><dd id="journeyRule">{{ copy.map.letters[0].rule }}</dd></div>
+                <div data-phase="action"><dt>{{ copy.map.action }}</dt><dd id="journeyAction">{{ copy.map.letters[0].action }}</dd></div>
+            </dl>
+            {% for layout in mapLayouts %}
+            {{ routeMap(layout, copy.map) }}
+            {% endfor %}
+            <p class="visuallyHidden" id="journeyResult" aria-live="polite"></p>
+        </div>
+    </div>
+</section>
+
+<div class="journey">
+    <div class="wrap journey-track" aria-hidden="true">
+        <svg class="traveller" viewBox="-24 -18 48 36"><rect x="-20" y="-14" width="40" height="28" rx="4"/><path d="M-18 -11L0 3L18 -11"/></svg>
+    </div>
+
+    <section class="stop stop-first line-teal" id="connect">
+        <div class="wrap stop-content connect">
+            <div>
+                <h2>{{ copy.connect.title }}</h2>
+                {% for paragraph in copy.connect.body %}
+                <p>{{ paragraph }}</p>
+                {% endfor %}
+                <p class="note">{{ copy.connect.alternative }}</p>
+            </div>
+            <figure class="settings">
+                <figcaption>{{ copy.connect.settings.title }}</figcaption>
+                <dl>
+                    {% for name, value in copy.connect.settings.rows %}
+                    <div{% if loop.first %} class="settings-changed"{% endif %}><dt>{{ name }}</dt><dd>{{ value }}</dd></div>
+                    {% endfor %}
+                </dl>
+            </figure>
+        </div>
+    </section>
+
+    <section class="stop from-teal line-blue" id="concepts">
+        <div class="wrap stop-content">
+            <h2>{{ copy.concepts.title }}</h2>
+            <dl class="terms">
+                {% for item in copy.concepts['items'] %}
+                <div>
+                    <dt>{{ item.name }}{% if item.term %} <span lang="en">{{ item.term }}</span>{% endif %}</dt>
+                    <dd><strong>{{ item.question }}</strong> {{ item.answer }}</dd>
+                </div>
+                {% endfor %}
+            </dl>
+            <h3>{{ copy.concepts.example.title }}</h3>
+            {{ routeStrip(copy.concepts.example.stops, 'blue') }}
+            <div class="columns">
+                {% for detail in copy.concepts.details %}
+                <div><h3>{{ detail.title }}</h3><p>{{ detail.body }}</p></div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="stop from-blue line-violet" id="stories">
+        <div class="wrap stop-content">
+            <h2>{{ copy.stories.title }}</h2>
+            <ul class="storyList">
+                {% for story in stories %}
+                <li>{{ storyRow(story, locale, 'h3') }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </section>
+
+    <section class="stop from-violet line-crimson" id="automate">
+        <div class="wrap stop-content">
+            <h2>{{ copy.automate.title }}</h2>
+            <div class="columns columns-wide">
+                <div>
+                    <h3>{{ copy.automate.api.title }}</h3>
+                    <p>{{ copy.automate.api.body }} <a href="/doc/Api.html">{{ copy.automate.api.link }}</a></p>
+                    <pre class="code" tabindex="0"><code>curl -X POST \
+  https://app.mailtrigger.app/api/v1/mailbox/123/mail/send/ \
+  -H "Authorization: Token YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "to": "jason@example.com",
+    "parameters": {"NAME": "Jason"}
+  }'</code></pre>
+                </div>
+                <div>
+                    <h3>{{ copy.automate.mcp.title }}</h3>
+                    <p>{{ copy.automate.mcp.body }}</p>
+                    <figure class="conversation">
+                        <blockquote>{{ copy.automate.mcp.request }}</blockquote>
+                        <ul>
+                            {% for step in copy.automate.mcp.steps %}
+                            <li>{{ step }}</li>
+                            {% endfor %}
+                        </ul>
+                    </figure>
+                    <p class="address">{{ copy.automate.mcp.address }} <code>https://mcp.mailtrigger.app/mcp</code><br>{{ copy.automate.mcp.token }}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stop from-crimson line-orange" id="pricing">
+        <div class="wrap stop-content">
+            <h2>{{ copy.pricing.title }}</h2>
+            {% include 'pricing.html.j2' %}
+            <p class="note">{{ copy.pricing.note }}</p>
+        </div>
+    </section>
+
+    <section class="stop from-orange line-teal" id="faq">
+        <div class="wrap stop-content">
+            <h2>{{ copy.faq.title }}</h2>
+            <div class="questions">
+                {% for item in copy.faq['items'] %}
+                <details><summary>{{ item.q }}</summary><p>{{ item.a|safe }}</p></details>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</div>
+
+<section class="terminal" id="start">
+    <div class="wrap stop-content">
+        <h2>{{ copy.finish.title }}</h2>
+        <ol class="terminal-steps">
+            {% for step in copy.finish.steps %}
+            <li>{{ step }}</li>
+            {% endfor %}
+        </ol>
+        <p class="actions">
+            <a class="button button-light" id="finishSignup" href="{{ site.links.signup }}">{{ copy.hero.start }}</a>
+            <a class="textLink" href="/doc/QuickStart.html">{{ copy.finish.guide }}</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

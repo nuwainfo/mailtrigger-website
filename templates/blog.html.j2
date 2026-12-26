@@ -1,0 +1,14 @@
+{% extends 'layout.html.j2' %}
+{% from 'components.html.j2' import storyRow %}
+
+{% block main %}
+<div class="wrap page">
+    <h1>{{ title }}</h1>
+    <p class="lead">{{ description }}</p>
+    <ul class="storyList">
+        {% for story in stories %}
+        <li>{{ storyRow(story, locale, 'h2') }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

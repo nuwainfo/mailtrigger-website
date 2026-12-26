@@ -1,0 +1,36 @@
+site_name: MailTrigger
+site_url: https://www.mailtrigger.net/
+default_locale: en
+
+locales:
+  - key: en
+    prefix: ''
+    language: en
+    og_locale: en_US
+    label: English
+    description: Where MailTrigger came from, and how we and our customers use it.
+  - key: zh-hant
+    prefix: zh-hant
+    language: zh-Hant
+    og_locale: zh_TW
+    label: 繁體中文
+    description: MailTrigger 怎麼來的，我們和客戶怎麼用它。
+  - key: zh-hans
+    prefix: zh-hans
+    language: zh-Hans
+    og_locale: zh_CN
+    label: 简体中文
+    description: MailTrigger 怎么来的，我们和客户怎么用它。
+    derived_from: zh-hant
+
+links:
+  signup: https://app.mailtrigger.app/accounts/signup/
+  login: https://app.mailtrigger.app/app/
+  support: https://app.mailtrigger.app/support/
+  status: https://app.mailtrigger.app/status/
+  company: https://www.nuwainfo.com/
+  email: support@mailtrigger.app
+
+analytics:
+  endpoint: https://traffic.nuwainfo.com/
+  website_id: e4400483-ed2c-4a8a-a351-899295fbf28c

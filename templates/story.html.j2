@@ -1,0 +1,22 @@
+{% extends 'layout.html.j2' %}
+{% from 'components.html.j2' import routeStrip, storyRow %}
+
+{% block main %}
+<article class="wrap page">
+    <header class="storyHeader">
+        <h1>{{ title }}</h1>
+        <p class="lead">{{ description }}</p>
+        <p class="note"><time datetime="{{ story.publishedDate.isoformat() }}">{{ story.publishedDate.isoformat() }}</time></p>
+    </header>
+    {{ routeStrip(story.metadata.stops, story.metadata.line) }}
+    <div class="prose">
+        {{ story.body|markdown }}
+        <p><a class="button" id="storySignup" href="{{ site.links.signup }}">{{ ui.nav.start }}</a></p>
+    </div>
+</article>
+<aside class="wrap page-next">
+    <h2>{{ ui.blog.next }}</h2>
+    {{ storyRow(following, locale, 'h3') }}
+    <p><a href="{{ locale.path }}blog/">{{ ui.blog.back }}</a></p>
+</aside>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% set pricing = copy.pricing %}
+<table class="fares">
+    <thead>
+        <tr>
+            <td></td>
+            {% for name in pricing.rows.values() %}
+            <th scope="col">{{ name }}</th>
+            {% endfor %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for plan in plans %}
+        <tr id="plan-{{ plan.id }}"{% if plan.highlighted %} class="fares-highlighted"{% endif %}>
+            <th scope="row">
+                <span class="fares-name">{{ pricing.tiers[plan.id].name }}</span>
+                <span class="fares-price">${{ plan.price }}</span> <span class="fares-period">{{ pricing.period }}</span>
+                <span class="fares-for">{{ pricing.tiers[plan.id].for }}</span>
+                {% if plan.highlighted %}
+                <a class="button button-small" id="pricingSignup" href="{{ site.links.signup }}">{{ copy.hero.start }}</a>
+                {% endif %}
+            </th>
+            <td class="fares-figure" data-label="{{ pricing.rows.emails }}">{{ pricing.units.emails.format('{:,}'.format(plan.emails)) }}</td>
+            <td class="fares-figure" data-label="{{ pricing.rows.mailboxes }}">{{ pricing.units.mailboxes.format(plan.mailboxes) }}</td>
+            <td class="fares-figure" data-label="{{ pricing.rows.retention }}">{{ pricing.units.retention.format(plan.retention_days) }}</td>
+            <td data-label="{{ pricing.rows.actions }}">{{ pricing.actions[plan.actions] }}</td>
+            <td data-label="{{ pricing.rows.background_jobs }}">{{ pricing.included if plan.background_jobs else pricing.upgrade }}</td>
+            <td data-label="{{ pricing.rows.support }}">{{ pricing.supports[plan.support] }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

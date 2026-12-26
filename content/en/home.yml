@@ -1,0 +1,148 @@
+meta:
+  title: MailTrigger | Send an email. Consider it done.
+  description: MailTrigger is an email address that gets things done. It reads the mail your systems and customers send, then notifies, replies, forwards or calls other systems by your rules.
+
+hero:
+  title: [Send an email., Consider it done.]
+  lead: MailTrigger is an email address that gets things done. When mail arrives, it reads the message, decides what should happen, and then notifies people, replies, forwards it, or starts another system for you.
+  start: Create a free mailbox
+  more: See how it connects
+  note: The free plan covers 500 emails a month and includes an @mailtrigger.app mailbox.
+
+map:
+  title: Pick a letter and see where it goes
+  description: "Route map: a letter enters MailTrigger from the left, then follows coloured lines to a chat alert, a forwarded email, an automatic reply, another system, or a log entry."
+  play: Play
+  pause: Pause
+  inbound: Mail arrives
+  rule: Rule
+  action: Action
+  stations:
+    chat: {name: Chat alert, detail: 'Telegram, Slack, Teams'}
+    forward: {name: Forward, detail: To the right inbox}
+    reply: {name: Auto reply, detail: The sender hears back}
+    system: {name: Other systems, detail: Called by web address}
+    log: {name: Log only, detail: There when you need it}
+  letters:
+    - id: build
+      sender: Jenkins
+      subject: Build 401 failed
+      rule: Subject contains “failed”
+      action: Look up who changed the code and tell them
+      results: {system: Found Tim and Jolin, chat: Tim and Jolin get a Telegram}
+    - id: customer
+      sender: A customer
+      subject: Can I upgrade mid-month?
+      rule: Sent to support@
+      action: AI reads it and writes the reply; the team gets the original
+      results: {reply: The customer has an answer, forward: Support has the original}
+    - id: issue
+      sender: GitHub
+      subject: Error on the payment page
+      rule: Subject contains “payment”
+      action: Forward to finance and ping her Telegram
+      results: {forward: Alice in finance has it, chat: Alice’s Telegram buzzes}
+    - id: certificate
+      sender: Uptime
+      subject: Certificate expires in 14 days
+      rule: "AI decides: alert the day before"
+      action: Plenty of time, so note it quietly
+      results: {log: Noted. Nobody interrupted}
+
+connect:
+  title: If it can send email, it can connect
+  body:
+    - Monitoring tools, website forms, ERPs, NAS boxes and your own scripts usually have an “email notification” setting. Behind it is SMTP, the common way systems send email.
+    - Point that setting at MailTrigger. Your systems keep sending mail as they always have, and now something happens when it arrives.
+  settings:
+    title: The email settings in your system
+    rows:
+      - [Host, smtp.mailtrigger.app]
+      - [Port, '587']
+      - [Encryption, TLS]
+      - [Username, alerts@example.com]
+      - [Password, ••••••••••]
+  alternative: To try it first, set your current inbox to forward to your @mailtrigger.app mailbox. It works the same way.
+
+concepts:
+  title: Three words explain the whole product
+  items:
+    - {name: Rule, term: '', question: 'Which emails matter?', answer: 'It looks at the sender, recipient, subject or body.'}
+    - {name: Action, term: '', question: 'What should happen?', answer: 'Notify, forward, reply, call a system, or hand it to AI.'}
+    - {name: Route, term: '', question: 'How does it fit together?', answer: A route joins rules and actions. A matching email sets it off.}
+  example:
+    title: What a route looks like
+    stops:
+      - {name: Subject contains “payment”, kind: Rule}
+      - {name: Forward to Alice, kind: Action}
+      - {name: Message her Telegram, kind: Action}
+  details:
+    - title: Rules can be simple or smart
+      body: Match keywords or regular expressions, write some JavaScript, or ask AI in one sentence, such as “Is this email about an account problem?”
+    - title: Actions can run stop by stop
+      body: Each action can use the result of the one before it. Look something up in your system, let AI write the reply, then send it. Three stops and done.
+
+stories:
+  title: Routes already running
+  read: Read the full story
+
+automate:
+  title: Code and AI assistants can drive it too
+  api:
+    title: One request runs the whole route
+    body: An HTTP API is a web address that programs use to talk to each other. Send the recipient and a few values, and MailTrigger fills in your template and sends the email. A value can even be an instruction for AI to write the content.
+    link: Read the API docs
+  mcp:
+    title: Set up a route by asking
+    body: MCP is the common way AI assistants connect to outside services. Once connected, your assistant can create rules, read logs and send mail.
+    request: Forward emails with “payment” in the subject to alice@example.com, and message her Telegram.
+    steps: ['Create rule: subject contains “payment”', 'Create actions: forward, Telegram', Create the route and switch it on]
+    address: Server address
+    token: Sign in with your API token
+
+pricing:
+  title: Start free, upgrade when the mail grows
+  period: per month
+  tiers:
+    free: {name: Free, for: Trying it out and personal projects}
+    basic: {name: Basic, for: Alerts for a small team}
+    pro: {name: Pro, for: Auto replies and scheduled checks}
+    enterprise: {name: Enterprise, for: High volume and custom code}
+  rows:
+    emails: Emails per month
+    mailboxes: Mailboxes
+    retention: Log retention
+    actions: Actions
+    background_jobs: Background jobs
+    support: Support
+  units: {emails: '{}', mailboxes: '{}', retention: '{} days'}
+  actions:
+    basic: 'Basic: SMTP, Telegram, Slack and more'
+    advanced: Basic, plus auto reply and mail relay
+    all: Every action, including custom WASM
+  included: Included
+  upgrade: From Pro
+  supports:
+    standard: Online support
+    priority: Priority support
+    consultant: Dedicated tech consultant
+  note: Background jobs run your code on a schedule, which suits checks like “has it been down too long?” WASM is a program format you can upload and run; Python and C both compile to it.
+
+faq:
+  title: Common questions
+  items:
+    - q: Can I use it without my own domain?
+      a: Yes. Signing up gives you a mailbox at your-name@mailtrigger.app, ready to receive mail and run routes.
+    - q: What happens to my current mailbox?
+      a: Keep using it. After MailTrigger handles a message, it passes the mail back to your existing provider, so you read it in the inbox you know.
+    - q: Is my email content safe?
+      a: Message files are encrypted in storage and deleted automatically once the actions finish. The content is used to run the routes you set up. The <a href="/privacy/">privacy policy</a> has the details.
+    - q: Which AI does it use?
+      a: Your choice. It supports OpenAI and OpenRouter. Add your own API key and pick a model.
+    - q: How do I know my setup works?
+      a: Rules, actions and routes each have a test button, and every run leaves a step-by-step log. Tests send real messages, so set yourself as the recipient first.
+
+finish:
+  title: Send your first email
+  steps: [Create an account and get a mailbox, Set one rule and one action, Send a message and watch it arrive]
+  guide: Follow the quick start

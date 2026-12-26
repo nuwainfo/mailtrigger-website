@@ -1,0 +1,10 @@
+Jinja2>=3.1,<4
+Markdown>=3.7,<4
+PyYAML>=6.0,<7
+Pygments>=2.18,<3
+fonttools[woff]>=4.55,<5
+opencc-python-reimplemented>=0.1.7,<0.2
+Sphinx>=8,<9
+sphinx-book-theme==1.1.4
+pydata-sphinx-theme==0.15.4
+nuwa-cms @ git+https://github.com/nuwainfo/nuwa-cms.git@20ead1213753544f6bca5226fc0bcb478a5cacb4e092be0560b0e9dc9103d2b2

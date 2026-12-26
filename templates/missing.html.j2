@@ -1,0 +1,16 @@
+{% extends 'layout.html.j2' %}
+
+{% block indexing %}
+    <meta name="robots" content="noindex">
+{% endblock %}
+
+{% block main %}
+<div class="wrap page missing">
+    <h1>{{ title }}</h1>
+    <p class="lead">{{ ui.missing.body }}</p>
+    <p class="actions">
+        <a class="button" href="{{ locale.path }}">{{ ui.missing.home }}</a>
+        <a class="textLink" href="/doc/">{{ ui.nav.docs }}</a>
+    </p>
+</div>
+{% endblock %}

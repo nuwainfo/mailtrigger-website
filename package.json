@@ -1,0 +1,13 @@
+{
+  "name": "mailtrigger-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python build.py",
+    "dev": "wrangler pages dev site --compatibility-date=2026-12-25",
+    "test:worker": "node --test \"tests/worker/*.test.js\""
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

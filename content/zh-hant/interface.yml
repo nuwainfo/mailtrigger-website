@@ -1,0 +1,19 @@
+skip: 跳到主要內容
+nav: {connect: 怎麼接上, stories: 使用案例, pricing: 方案, docs: 文件, blog: 文章, login: 登入, start: 免費開始, menu: 選單, language: 語言}
+blog:
+  title: 文章
+  back: 所有文章
+  next: 接著看
+footer:
+  about: MailTrigger 由台灣的女媧資訊開發與營運。
+  company: 女媧資訊
+  terms: 使用條款（英文）
+  privacy: 隱私權政策（英文）
+  support: 線上支援
+  status: 服務狀態
+  feed: RSS 訂閱
+missing:
+  title: 找不到這個網頁
+  description: 從首頁或文件找到你要的內容。
+  body: 網址可能已經更新，從首頁或文件可以找到你要的內容。
+  home: 回首頁

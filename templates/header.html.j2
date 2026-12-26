@@ -1,0 +1,27 @@
+<header class="siteHeader">
+    <div class="wrap siteHeader-bar">
+        <a class="brand" href="{{ locale.path }}">
+            <img src="/static/images/logo.webp" alt="" width="44" height="44">
+            <span>{{ site.siteName }}</span>
+        </a>
+        <button class="menuButton" type="button" id="menuButton" aria-expanded="false" aria-controls="siteMenu">{{ ui.nav.menu }}</button>
+        <nav class="siteMenu" id="siteMenu" aria-label="{{ ui.nav.menu }}">
+            <a href="{{ locale.path }}#connect">{{ ui.nav.connect }}</a>
+            <a href="{{ locale.path }}#pricing">{{ ui.nav.pricing }}</a>
+            <a href="{{ locale.path }}blog/">{{ ui.nav.blog }}</a>
+            <a href="/doc/">{{ ui.nav.docs }}</a>
+            {% if availableLocales|length > 1 %}
+            <details class="languageMenu" id="languageMenu">
+                <summary aria-label="{{ ui.nav.language }}">{{ locale.label }}</summary>
+                <ul>
+                    {% for option in site.locales.values() if option.key in availableLocales %}
+                    <li><a href="{{ option.path }}{{ route }}?locale={{ option.key }}" hreflang="{{ option.language }}" lang="{{ option.language }}" rel="nofollow"{% if option.key == locale.key %} aria-current="true"{% endif %}>{{ option.label }}</a></li>
+                    {% endfor %}
+                </ul>
+            </details>
+            {% endif %}
+            <a href="{{ site.links.login }}">{{ ui.nav.login }}</a>
+            <a class="button button-small" id="headerSignup" href="{{ site.links.signup }}">{{ ui.nav.start }}</a>
+        </nav>
+    </div>
+</header>

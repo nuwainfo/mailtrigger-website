@@ -1,0 +1,47 @@
+{% macro routeStrip(stops, line) %}
+<ol class="routeStrip line-{{ line }}">
+    {% for stop in stops %}
+    <li>
+        {% if stop is mapping %}
+        <span class="routeStrip-kind">{{ stop.kind }}</span>
+        {{ stop.name }}
+        {% else %}
+        {{ stop }}
+        {% endif %}
+    </li>
+    {% endfor %}
+</ol>
+{% endmacro %}
+
+{% macro storyRow(story, locale, heading) %}
+<a class="storyRow" href="{{ locale.path }}{{ story.route }}">
+    <div class="storyRow-text">
+        <{{ heading }}>{{ story.metadata.title }}</{{ heading }}>
+        <p>{{ story.metadata.description }}</p>
+    </div>
+    {{ routeStrip(story.metadata.stops, story.metadata.line) }}
+</a>
+{% endmacro %}
+
+{% macro routeMap(layout, copy) %}
+<svg class="routeMap routeMap-{{ layout.name }}" viewBox="0 0 {{ layout.width }} {{ layout.height }}" aria-hidden="true" focusable="false">
+    <path class="routeMap-inbound" data-line="inbound" d="{{ layout.inbound }}"/>
+    {% for line in layout.lines %}
+    <g class="routeMap-station line-{{ line.color }}" data-station="{{ line.station }}">
+        <path class="routeMap-line" data-line="{{ line.station }}" d="{{ line.path }}"/>
+        <circle class="routeMap-stop" cx="{{ line.x }}" cy="{{ line.y }}" r="11"/>
+        <text class="routeMap-name" x="{{ line.x + layout.labelOffset }}" y="{{ line.y - 3 }}">{{ copy.stations[line.station].name }}</text>
+        <text class="routeMap-detail" x="{{ line.x + layout.labelOffset }}" y="{{ line.y + 20 }}">{{ copy.stations[line.station].detail }}</text>
+    </g>
+    {% endfor %}
+    <g class="routeMap-hub">
+        <circle cx="{{ layout.hubX }}" cy="{{ layout.hubY }}" r="{{ 46 if layout.name == 'wide' else 40 }}"/>
+        <text x="{{ layout.hubX }}" y="{{ layout.hubY }}" dy="0.33em">@</text>
+    </g>
+    <text class="routeMap-name" {% if layout.name == 'wide' %}x="0" y="{{ layout.hubY - 26 }}"{% else %}x="{{ layout.hubX + 22 }}" y="30"{% endif %}>{{ copy.inbound }}</text>
+    <g class="routeMap-envelope" data-envelope>
+        <rect x="-20" y="-14" width="40" height="28" rx="4"/>
+        <path d="M-18 -11L0 3L18 -11"/>
+    </g>
+</svg>
+{% endmacro %}
