@@ -25,8 +25,8 @@ export class SiteRouter {
         return url.hostname === this.routeTable.canonical_host;
     }
 
-    isApex(url) {
-        return `www.${url.hostname}` === this.routeTable.canonical_host;
+    isRedirected(url) {
+        return this.routeTable.redirected_hosts.includes(url.hostname);
     }
 
     chooseLocale(url) {
@@ -64,7 +64,8 @@ export class SiteRouter {
     redirectPermanently(url) {
         const target = new URL(url);
 
-        if (this.isApex(url)) {
+        if (this.isRedirected(url)) {
+            target.protocol = 'https:';
             target.hostname = this.routeTable.canonical_host;
 
             return SiteRouter.redirect(target, 301);
@@ -87,12 +88,16 @@ export class SiteRouter {
     }
 
     async route(url, request) {
+        const redirect = this.redirectPermanently(url);
+        if (redirect !== null) {
+            return redirect;
+        }
+
         if (!this.isCanonical(url) && url.pathname === '/robots.txt') {
             return new Response('User-agent: *\nDisallow: /\n', {headers: {'Content-Type': 'text/plain; charset=utf-8'}});
         }
 
-        return this.redirectPermanently(url)
-            ?? this.chooseLocale(url)
+        return this.chooseLocale(url)
             ?? this.redirectToLanguage(url, request)
             ?? this.serve(url, request);
     }

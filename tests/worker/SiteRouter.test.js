@@ -5,6 +5,7 @@ import {SiteRouter} from '../../worker/SiteRouter.js';
 
 const ROUTES = {
     canonical_host: 'www.mailtrigger.net',
+    redirected_hosts: ['mailtrigger.net', 'mailtrigger.app', 'www.mailtrigger.app'],
     default_locale: 'en',
     locales: [
         {key: 'en', path: '/', language: 'en'},
@@ -41,11 +42,17 @@ test('search engines index the official address only', async () => {
     assert.match(await previewPolicy.text(), /Disallow: \//);
 });
 
-test('the short address leads to the official one and keeps the page', async () => {
-    const response = await visit('https://mailtrigger.net/blog/?page=2');
+test('every other MailTrigger domain leads to the official one and keeps the page', async () => {
+    const origins = ['https://mailtrigger.net', 'https://mailtrigger.app', 'https://www.mailtrigger.app', 'http://mailtrigger.net'];
 
-    assert.equal(response.status, 301);
-    assert.equal(response.headers.get('Location'), 'https://www.mailtrigger.net/blog/?page=2');
+    for (const origin of origins) {
+        for (const page of ['/', '/doc', '/blog/?page=2', '/robots.txt']) {
+            const response = await visit(origin + page, {'Accept-Language': 'zh-TW'});
+
+            assert.equal(response.status, 301, origin + page);
+            assert.equal(response.headers.get('Location'), `https://www.mailtrigger.net${page}`);
+        }
+    }
 });
 
 test('shared addresses follow the browser language of each Chinese region', async () => {

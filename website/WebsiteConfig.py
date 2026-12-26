@@ -28,6 +28,7 @@ class WebsiteConfig(SiteConfig):
 
         super().__init__(data['site_name'], data['site_url'], map(self._readLocale, data['locales']))
 
+        self.redirectedHosts = tuple(data['redirected_hosts'])
         self.defaultLocale = data['default_locale']
         self.links = data['links']
         self.analytics = data['analytics']

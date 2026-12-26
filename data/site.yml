@@ -1,5 +1,6 @@
 site_name: MailTrigger
 site_url: https://www.mailtrigger.net/
+redirected_hosts: [mailtrigger.net, mailtrigger.app, www.mailtrigger.app]   # Lead to the same page at site_url
 default_locale: en
 
 locales:
