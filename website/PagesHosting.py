@@ -4,6 +4,8 @@ import json
 import shutil
 from urllib.parse import urlsplit
 
+from nuwa_cms import LanguagePreference
+
 
 class PagesHosting:
     SOURCE = 'worker'
@@ -15,6 +17,7 @@ class PagesHosting:
         self.source = root / self.SOURCE
         self.config = config
         self.content = content
+        self.languages = LanguagePreference(config)
 
     def _redirects(self):
         """Map the addresses of the Pelican blog and landing page to their current pages."""
@@ -42,9 +45,8 @@ class PagesHosting:
         return {
             'canonical_host': urlsplit(self.config.siteURL).hostname,
             'redirected_hosts': self.config.redirectedHosts,
-            'default_locale': self.config.defaultLocale,
-            'locales': [{'key': locale.key, 'path': locale.path, 'language': locale.language}
-                        for locale in self.config.locales.values()],
+            'locale_paths': {locale.key: locale.path for locale in self.config.locales.values()},
+            'language_preference': self.languages.settings,
             'translated_pages': self._translatedPages(routes),
             'redirects': self._redirects(),
         }
@@ -52,6 +54,7 @@ class PagesHosting:
     def _writeWorker(self, site, routes):
         worker = site / self.WORKER
         shutil.copytree(self.source, worker)
+        (worker / LanguagePreference.FILENAME).write_text(self.languages.moduleSource, encoding='utf-8')
 
         table = json.dumps(self._routeTable(routes), ensure_ascii=False, indent=2)
         (worker / 'routes.js').write_text(f'export default {table};\n', encoding='utf-8')

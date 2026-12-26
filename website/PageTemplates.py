@@ -8,6 +8,7 @@ from nuwa_cms import PageSEO
 
 
 class PageTemplates:
+    ANALYTICS_PATH = 'static/js/analytics.js'
     MARKDOWN_EXTENSIONS = ('attr_list', 'fenced_code', 'codehilite', 'sane_lists', 'tables', 'toc')
     MARKDOWN_SETTINGS = {'codehilite': {'guess_lang': False}, 'toc': {'toc_depth': '2-2'}}
 
@@ -40,13 +41,17 @@ class PageTemplates:
 
         return Markup('\n    '.join(tags))
 
+    def writeAnalytics(self, site):
+        (site / self.ANALYTICS_PATH).write_text(self.config.analytics.source, encoding='utf-8')
+
     def write(self, site, template, locale, route, *, title, description, availableLocales=None, filename='index.html',
               **context):
         availableLocales = availableLocales or tuple(self.config.locales)
         page = self.environment.get_template(template).render(
             site=self.config, locale=locale, ui=self.content.interfaceCopy(locale), route=route, title=title,
             description=description, canonical=self.seo.pageURL(locale, route), availableLocales=availableLocales,
-            headTags=self._headTags(locale, route, title, description, availableLocales), **context
+            headTags=self._headTags(locale, route, title, description, availableLocales),
+            analyticsTag=Markup(self.config.analytics.tag(f'/{self.ANALYTICS_PATH}')), **context
         )
 
         path = site / locale.prefix / route / filename

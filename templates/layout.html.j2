@@ -17,7 +17,7 @@
     <style>@font-face { font-family: "Headline"; src: url("/static/fonts/headline-{{ locale.key }}.woff2") format("woff2"); font-weight: 900; font-display: swap; }</style>
     {% endif %}
     <link rel="stylesheet" href="/static/css/site.css">
-    <script src="/static/js/analytics.js" defer data-domain="{{ site.siteURL.split('/')[2] }}" data-endpoint="{{ site.analytics.endpoint }}" data-website-id="{{ site.analytics.website_id }}"></script>
+    {{ analyticsTag }}
     <script src="/static/js/site.js" type="module"></script>
     {% block scripts %}{% endblock %}
 </head>
