@@ -41,6 +41,7 @@ class PagesHosting:
     def _routeTable(self, routes):
         return {
             'canonical_host': urlsplit(self.config.siteURL).hostname,
+            'redirected_hosts': self.config.redirectedHosts,
             'default_locale': self.config.defaultLocale,
             'locales': [{'key': locale.key, 'path': locale.path, 'language': locale.language}
                         for locale in self.config.locales.values()],

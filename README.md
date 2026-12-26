@@ -45,7 +45,7 @@ English and Traditional Chinese each have their own source. The build converts T
 | Stories | `content/<language>/blog/` |
 | Terms and privacy policy | `content/en/pages/` |
 | Plan prices and limits | `data/plans.yml` |
-| Languages, outside links, analytics | `data/site.yml` |
+| Languages, domains, outside links, analytics | `data/site.yml` |
 | Layout, colours, animation | `templates/`, `static/` |
 | Language choice and redirects | `worker/` |
 
@@ -120,6 +120,7 @@ The project uses these build settings:
 
 - **The product decides the plans.** Prices and limits in `data/plans.yml` match `AristotleAPI/payment/Plans.py` in MailTrigger. Change both together.
 - **Describe only what readers can use today.** `isActive` in the product's `SMTP/actions/` tells whether an action is available.
+- **Every MailTrigger domain leads to the official address.** Add a new one to `redirected_hosts` in `data/site.yml` and to the custom domains of the Pages project.
 - **Search engines index the official address only.** The Worker adds `noindex` everywhere else.
 - **Keep images, fonts, styles and scripts in a folder under `static/`.** Cloudflare serves them directly, without using the Worker's quota.
 - **Renew the link preview images after changing the home page headline or the route map.** Build, run `python -m tools.SocialImages`, and commit the images.
