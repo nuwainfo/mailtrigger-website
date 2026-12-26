@@ -5,11 +5,12 @@ import shutil
 from opencc import OpenCC
 import yaml
 
-from nuwa_cms import ArticleCatalog, ArticleIndex, MarkdownDocument
+from nuwa_cms import ArticleCatalog, ArticleIndex, ArticleTranslations, MarkdownDocument
 
 
 class StoryCatalog(ArticleCatalog):
     LINES = ('teal', 'blue', 'violet', 'crimson', 'orange')
+    SHARED_FIELDS = ('line', 'legacy')
 
     @classmethod
     def validateStory(cls, article):
@@ -78,15 +79,8 @@ class ContentLibrary:
         return [MarkdownDocument.read(path) for path in sorted(self._directory(locale).glob('pages/*.md'))]
 
     def _validateTranslations(self):
-        slugsByLocale = {
-            locale.key: {story.slug for story in self.stories(locale).recent}
-            for locale in self.config.locales.values()
-        }
-        expected = slugsByLocale[self.config.defaultLocale]
-
-        for key, slugs in slugsByLocale.items():
-            if slugs != expected:
-                raise ValueError(f'{key}: stories differ from {self.config.defaultLocale}: {sorted(slugs ^ expected)}')
+        catalogs = {localeKey: self.catalog(localeKey) for localeKey in self.config.locales}
+        ArticleTranslations(catalogs, self.config.defaultLocale, siteFields=StoryCatalog.SHARED_FIELDS).validate()
 
     def prepare(self):
         for locale in self.config.locales.values():

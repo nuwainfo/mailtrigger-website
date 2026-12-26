@@ -14,7 +14,7 @@ flowchart LR
     D --> E["Readers"]
 ```
 
-- **[Nuwa CMS](https://github.com/nuwainfo/nuwa-cms)** is the Python publishing package that Nuwa websites share. It reads the stories, writes the RSS feed, and replaces the site only after a complete build.
+- **[Nuwa CMS](https://github.com/nuwainfo/nuwa-cms)** is the publishing package that Nuwa websites share. It reads the stories, checks their translations, holds the rule that picks a reader's language, writes the files for RSS and search engines, and replaces the site only after a complete build.
 - **Cloudflare Pages** hosts the website. It takes the source from GitHub, builds it and publishes it.
 - **The Worker** is a small program that Cloudflare runs when a reader opens a page. It picks the language and sends old addresses to their current page.
 - **GitHub Actions** tests every change.
@@ -30,7 +30,7 @@ flowchart LR
     B -- "No" --> D["Browser language"]
 ```
 
-- An address without a language, such as `/blog/`, opens in the reader's language. English is the default.
+- An address without a language, such as `/blog/`, opens in the first of the reader's languages that the site has. English is the default.
 - An address with a language, such as `/zh-hant/blog/`, always opens in that language.
 - The language menu switches the current page and remembers the choice for a year.
 
@@ -90,7 +90,7 @@ npm run dev          # Open http://localhost:8788, served the way Cloudflare Pag
 ```bash
 python -m unittest tests.CoreFlowTest                               # The core flow: from the home page to sign-up
 python -m unittest discover -s tests -t . -p '*Test.py' -v          # Every scenario
-npm run test:worker                                                 # Domain, language and search engine rules
+npm run test:worker                                                 # Domain, language and search engine rules, after a build
 ```
 
 The tests read the built site in a real Chrome browser. Code and tests follow the team's [code principles](https://github.com/company-notes/agent-address/blob/main/CODE_PRINCIPLES.md) and [testing principles](https://github.com/company-notes/agent-address/blob/main/docs/TestingPrinciples.md).

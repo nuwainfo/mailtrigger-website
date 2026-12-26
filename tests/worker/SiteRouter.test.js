@@ -1,20 +1,9 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 
-import {SiteRouter} from '../../worker/SiteRouter.js';
-
-const ROUTES = {
-    canonical_host: 'www.mailtrigger.net',
-    redirected_hosts: ['mailtrigger.net', 'mailtrigger.app', 'www.mailtrigger.app'],
-    default_locale: 'en',
-    locales: [
-        {key: 'en', path: '/', language: 'en'},
-        {key: 'zh-hant', path: '/zh-hant/', language: 'zh-Hant'},
-        {key: 'zh-hans', path: '/zh-hans/', language: 'zh-Hans'},
-    ],
-    translated_pages: ['/', '/blog/'],
-    redirects: {},
-};
+// The build adds the route table and the shared language rule to the Worker.
+import routes from '../../site/_worker.js/routes.js';
+import {SiteRouter} from '../../site/_worker.js/SiteRouter.js';
 
 /** Stands in for the files on Pages, which is the only platform service the router uses. */
 class PublishedFiles {
@@ -28,7 +17,7 @@ class PublishedFiles {
 }
 
 function visit(url, headers = {}) {
-    return new SiteRouter(ROUTES, new PublishedFiles()).respond(new Request(url, {headers}));
+    return new SiteRouter(routes, new PublishedFiles()).respond(new Request(url, {headers}));
 }
 
 test('search engines index the official address only', async () => {
@@ -74,7 +63,11 @@ test('shared addresses follow the browser language of each Chinese region', asyn
     }
 
     const japanese = await visit('https://www.mailtrigger.net/', {'Accept-Language': 'ja,zh-TW;q=0.5'});
-    assert.equal(japanese.status, 200);
+    assert.equal(japanese.headers.get('Location'), 'https://www.mailtrigger.net/zh-hant/',
+        'A reader whose second language is Chinese should receive Chinese');
+
+    const french = await visit('https://www.mailtrigger.net/', {'Accept-Language': 'fr,de;q=0.5'});
+    assert.equal(french.status, 200);
 });
 
 test('an address with a language, or a page without a translation, stays as it is', async () => {

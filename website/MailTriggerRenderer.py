@@ -1,8 +1,9 @@
 """Render the MailTrigger website through the shared Nuwa CMS build lifecycle."""
 
 from pathlib import Path
+from urllib.parse import urljoin
 
-from nuwa_cms import Renderer, SiteFeeds
+from nuwa_cms import Renderer, RobotsFile, SiteFeeds, Sitemap
 
 from website.ContentLibrary import ContentLibrary
 from website.Documentation import Documentation
@@ -10,7 +11,6 @@ from website.HeadlineFont import HeadlineFont
 from website.PagesHosting import PagesHosting
 from website.PageTemplates import PageTemplates
 from website.RouteMap import RouteMap
-from website.SearchFiles import SearchFiles
 from website.WebsiteConfig import WebsiteConfig
 
 
@@ -23,7 +23,6 @@ class MailTriggerRenderer(Renderer):
         self.content = ContentLibrary(root, self.config)
         self.templates = PageTemplates(root, self.config, self.content)
         self.documentation = Documentation(root)
-        self.search = SearchFiles(self.config)
         self._routes = []
 
     def _writePage(self, site, template, locale, route, **context):
@@ -77,6 +76,7 @@ class MailTriggerRenderer(Renderer):
 
     def render(self, output):
         output.copyAssets(self.root / 'static', Path('static'))
+        self.templates.writeAnalytics(output.directory)
 
         for locale in self.config.locales.values():
             self._renderLocale(output.directory, locale)
@@ -87,8 +87,9 @@ class MailTriggerRenderer(Renderer):
         site = output.directory
 
         SiteFeeds(self.config, self.content.catalog).write(site)
-        self.search.writeSitemap(site, self._routes + self.documentation.routes(site))
+        routes = self._routes + self.documentation.routes(site)
+        Sitemap.write(site, [urljoin(self.config.siteURL, route) for route in routes])
 
     def writeHostingFiles(self, output):
-        self.search.writeRobots(output.directory)
+        RobotsFile.writePublic(output.directory, [urljoin(self.config.siteURL, Sitemap.FILENAME)])
         PagesHosting(self.root, self.config, self.content).write(output.directory, self._routes)

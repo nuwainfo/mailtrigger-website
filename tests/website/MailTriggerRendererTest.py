@@ -86,7 +86,17 @@ class PublishingTest(TestCase):
         self._writeStory()
         (self.root / 'content/en/blog/new-route.md').unlink()
 
-        with self.assertRaisesRegex(ValueError, 'stories differ from en.*new-route'):
+        with self.assertRaisesRegex(ValueError, 'zh-hant/new-route.md: no source article'):
+            WebsiteBuild(self.root).run()
+
+    def testTranslationWithAnotherDateIsReported(self):
+        """A story cannot appear at another date or on another line in one of its languages."""
+        self._writeStory()
+        path = self.root / 'content/zh-hant/blog/new-route.md'
+        source = path.read_text(encoding='utf-8')
+        path.write_text(source.replace('2026-12-26', '2026-12-25').replace('line: teal', 'line: blue'), encoding='utf-8')
+
+        with self.assertRaisesRegex(ValueError, '(?s)zh-hant/new-route.md: date differs.*line differs'):
             WebsiteBuild(self.root).run()
 
 

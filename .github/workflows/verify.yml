@@ -5,6 +5,16 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_call:   # Nuwa CMS tests a new version against this website
+    inputs:
+      sourceRef:
+        description: Website revision to test
+        required: true
+        type: string
+      cmsRevision:
+        description: Exact Nuwa CMS commit to test
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -16,6 +26,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+        with:
+          repository: nuwainfo/mailtrigger-website
+          ref: ${{ inputs.sourceRef }}
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
@@ -27,10 +41,12 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - name: Install dependencies
-        run: |
-          pip install -r requirements.txt -r REQUIREMENTS_TEST.txt
-          npm ci
+      - name: Install Python dependencies
+        uses: nuwainfo/nuwa-cms/.github/actions/install-consumer@15752feeb3724801fd7083a3ca530116131469160622fe4bbb545565fbbcf24a
+        with:
+          cmsRevision: ${{ inputs.cmsRevision }}
+      - name: Install Node.js dependencies
+        run: npm ci
       - name: Build the site
         run: python build.py
       - name: Test the Worker router

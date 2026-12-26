@@ -1,4 +1,5 @@
-import {LocalePreference} from './LocalePreference.js';
+import {LanguageCookie} from './LanguageCookie.js';
+import {LanguagePreference} from './LanguagePreference.js';
 
 /** Serves the built site: languages, permanent redirects, saved addresses and search visibility. */
 export class SiteRouter {
@@ -18,7 +19,7 @@ export class SiteRouter {
         this.routeTable = routeTable;
         this.assets = assets;
         this.translatedPages = new Set(routeTable.translated_pages);
-        this.locales = new LocalePreference(routeTable.locales, routeTable.default_locale);
+        this.languages = new LanguagePreference(routeTable.language_preference);
     }
 
     isCanonical(url) {
@@ -30,8 +31,8 @@ export class SiteRouter {
     }
 
     chooseLocale(url) {
-        const locale = this.locales.find(url.searchParams.get(SiteRouter.LOCALE_PARAMETER));
-        if (locale === null) {
+        const locale = url.searchParams.get(SiteRouter.LOCALE_PARAMETER);
+        if (!Object.hasOwn(this.routeTable.locale_paths, locale)) {
             return null;
         }
 
@@ -39,7 +40,7 @@ export class SiteRouter {
         target.searchParams.delete(SiteRouter.LOCALE_PARAMETER);
 
         return SiteRouter.redirect(target, 302, {
-            'Set-Cookie': this.locales.serialize(locale),
+            'Set-Cookie': LanguageCookie.serialize(locale),
             'Cache-Control': 'private, no-store',
         });
     }
@@ -50,13 +51,14 @@ export class SiteRouter {
             return null;
         }
 
-        const locale = this.locales.fromRequest(request);
-        if (locale.path === '/') {
+        const locale = this.languages.chooseFromHeaders(request.headers, LanguageCookie.NAME);
+        const path = this.routeTable.locale_paths[locale];
+        if (path === '/') {
             return null;
         }
 
         const target = new URL(url);
-        target.pathname = locale.path + url.pathname.slice(1);
+        target.pathname = path + url.pathname.slice(1);
 
         return SiteRouter.redirect(target, 302, {'Cache-Control': 'private, no-store'});
     }
