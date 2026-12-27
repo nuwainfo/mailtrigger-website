@@ -1,4 +1,4 @@
-"""Read localized copy, stories and pages; derive Simplified Chinese from Traditional Chinese."""
+"""Read localized copy, blog posts and pages; derive Simplified Chinese from Traditional Chinese."""
 
 import shutil
 
@@ -8,21 +8,26 @@ import yaml
 from nuwa_cms import ArticleCatalog, ArticleIndex, ArticleTranslations, MarkdownDocument
 
 
-class StoryCatalog(ArticleCatalog):
+class PostCatalog(ArticleCatalog):
     LINES = ('teal', 'blue', 'violet', 'crimson', 'orange')
+    STOP_COUNT = 3
     SHARED_FIELDS = ('line', 'legacy')
 
     @classmethod
-    def validateStory(cls, article):
-        if article.metadata.get('line') not in cls.LINES:
-            raise ValueError(f'{article.path}: line must be one of {cls.LINES}')
+    def validateRouteMap(cls, post):
+        """Check the drawing of the route that a post describes. A post without a route has neither field."""
+        if 'line' not in post.metadata and 'stops' not in post.metadata:
+            return
 
-        stops = article.metadata.get('stops')
-        if not isinstance(stops, list) or len(stops) != 3:
-            raise ValueError(f'{article.path}: stops must list the three stops of the route')
+        if post.metadata.get('line') not in cls.LINES:
+            raise ValueError(f'{post.path}: line must be one of {cls.LINES}')
+
+        stops = post.metadata.get('stops')
+        if not isinstance(stops, list) or len(stops) != cls.STOP_COUNT:
+            raise ValueError(f'{post.path}: stops must list the {cls.STOP_COUNT} stops of the route')
 
     def __init__(self, directory):
-        super().__init__(directory, self.validateStory)
+        super().__init__(directory, self.validateRouteMap)
 
 
 class ContentLibrary:
@@ -70,17 +75,17 @@ class ContentLibrary:
         return yaml.safe_load((self.root / 'data/plans.yml').read_text(encoding='utf-8'))
 
     def catalog(self, localeKey):
-        return StoryCatalog(self._directory(self.config.locales[localeKey]) / 'blog')
+        return PostCatalog(self._directory(self.config.locales[localeKey]) / 'blog')
 
-    def stories(self, locale):
-        return ArticleIndex(self.catalog(locale.key).readArticles())
+    def posts(self, locale):
+        return ArticleIndex(post for post in self.catalog(locale.key).readArticles() if post.isPublished)
 
     def pages(self, locale):
         return [MarkdownDocument.read(path) for path in sorted(self._directory(locale).glob('pages/*.md'))]
 
     def _validateTranslations(self):
         catalogs = {localeKey: self.catalog(localeKey) for localeKey in self.config.locales}
-        ArticleTranslations(catalogs, self.config.defaultLocale, siteFields=StoryCatalog.SHARED_FIELDS).validate()
+        ArticleTranslations(catalogs, self.config.defaultLocale, siteFields=PostCatalog.SHARED_FIELDS).validate()
 
     def prepare(self):
         for locale in self.config.locales.values():

@@ -228,12 +228,17 @@ code { font-family: var(--code); font-size: 0.92em; }
 .routeStrip li::after { content: ""; position: absolute; top: 2px; left: 0; width: 23px; height: 23px; border: 5px solid var(--ink); border-radius: 50%; background: #fff; }
 .routeStrip-kind { display: block; color: var(--ink-soft); font-size: 1rem; font-weight: 400; }
 
-.storyList > li + li { border-top: 1px solid var(--rule); }
-.storyRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px 56px; align-items: center; padding-block: 28px; color: var(--ink); text-decoration: none; }
-.storyRow h2, .storyRow h3 { margin-bottom: 0.35em; font-size: 1.5rem; letter-spacing: 0; line-height: 1.35; }
-.storyRow p { margin: 0; color: var(--ink-soft); }
-.storyRow:hover h2, .storyRow:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.18em; }
-.storyRow .routeStrip { font-size: 1rem; }
+.postList > li + li { border-top: 1px solid var(--rule); }
+.postRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px 56px; align-items: center; padding-block: 28px; color: var(--ink); text-decoration: none; }
+.postRow h2, .postRow h3 { margin-bottom: 0.35em; font-size: 1.5rem; letter-spacing: 0; line-height: 1.35; }
+.postRow p { margin: 0; color: var(--ink-soft); }
+.postRow:hover h2, .postRow:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.18em; }
+.postRow .routeStrip { font-size: 1rem; }
+.postList-more { margin: 28px 0 0; font-weight: 700; }
+.pageNumbers { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.pageNumbers a { display: grid; place-items: center; width: 46px; height: 46px; border: 5px solid var(--ink); border-radius: 50%; color: var(--ink); font-weight: 800; line-height: 1; text-decoration: none; }
+.pageNumbers a:hover { background: var(--water); }
+.pageNumbers [aria-current] { background: var(--ink); color: #fff; }
 
 /* Code and assistants */
 
@@ -292,8 +297,9 @@ code { font-family: var(--code); font-size: 0.92em; }
 
 .page { padding-block: clamp(36px, 6vw, 80px); }
 .page h1 { max-width: 16em; margin-bottom: 0.4em; font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.18; }
-.storyHeader + .routeStrip { margin-block: 28px 56px; max-width: 860px; }
-.prose { max-width: 44rem; }
+.reading h1 { max-width: none; font-size: clamp(2.125rem, 4vw, 2.875rem); }
+.postHeader + .routeStrip { margin-block: 28px 56px; }
+.prose p { max-width: none; }
 .prose h2 { margin: 1.9em 0 0.6em; font-size: 1.75rem; }
 .prose h3 { margin: 1.6em 0 0.5em; }
 .prose ul { margin-bottom: 1.2em; padding-left: 1.4em; list-style: disc; }
@@ -304,7 +310,9 @@ code { font-family: var(--code); font-size: 0.92em; }
 .prose blockquote p { margin: 0; }
 .prose p code, .prose li code { padding: 0.12em 0.4em; border-radius: 4px; background: var(--water); overflow-wrap: anywhere; }
 .prose pre { margin: 0 0 1.4em; }
-.prose .button { margin-top: 28px; }
+.prose img { max-width: 100%; border-radius: 6px; }
+.prose hr { margin-block: 2em; border: 0; border-top: 1px solid var(--rule); }
+.prose + p { margin-top: 28px; }
 .prose .toc { margin-block: 28px 12px; padding: 20px 24px; border-radius: 6px; background: var(--water); font-size: 1rem; }
 .prose .toc ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 32px; }
 .page-next { padding-bottom: 72px; }
@@ -319,7 +327,7 @@ code { font-family: var(--code); font-size: 0.92em; }
     .siteMenu { display: none; flex-basis: 100%; flex-direction: column; align-items: flex-start; gap: 14px; padding-block: 8px 24px; font-size: 1.1875rem; }
     .siteMenu-open { display: flex; }
     .languageMenu ul { left: 0; right: auto; }
-    .hero-opening, .connect, .storyRow { grid-template-columns: minmax(0, 1fr); }
+    .hero-opening, .connect, .postRow { grid-template-columns: minmax(0, 1fr); }
     .hero-opening { align-items: start; }
     .letters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .columns-wide { grid-template-columns: minmax(0, 1fr); gap: 56px; }
@@ -373,6 +381,7 @@ code { font-family: var(--code); font-size: 0.92em; }
 
     .terminal-steps, .siteFooter-columns { grid-template-columns: minmax(0, 1fr); }
     .siteFooter-columns { width: calc(100% - 40px); }
+    .prose img { width: 100% !important; }   /* Posts draw pictures at half the width, which suits wide screens */
     .prose .toc ul { columns: 1; }
 }
 

@@ -30,6 +30,8 @@ class WebsiteConfig(SiteConfig):
 
         self.redirectedHosts = tuple(data['redirected_hosts'])
         self.links = data['links']
+        self.featuredPosts = data['blog']['featured_posts']
+        self.postsPerPage = data['blog']['posts_per_page']
         self.analytics = Analytics(data['analytics']['endpoint'], data['analytics']['website_id'],
                                    urlsplit(self.siteURL).hostname)
 

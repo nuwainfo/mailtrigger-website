@@ -82,9 +82,9 @@ concepts:
     - title: Actions can run stop by stop
       body: Each action can use the result of the one before it. Look something up in your system, let AI write the reply, then send it. Three stops and done.
 
-stories:
+blog:
   title: Routes already running
-  read: Read the full story
+  more: More on the blog
 
 automate:
   title: Code and AI assistants can drive it too

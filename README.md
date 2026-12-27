@@ -8,13 +8,13 @@ MailTrigger is a mailbox that gets things done. When an email arrives, it follow
 
 ```mermaid
 flowchart LR
-    A["Copy, stories, documentation"] --> B["GitHub"]
+    A["Copy, blog posts, documentation"] --> B["GitHub"]
     B --> C["GitHub Actions<br/>tests"]
     B --> D["Cloudflare Pages<br/>builds and publishes"]
     D --> E["Readers"]
 ```
 
-- **[Nuwa CMS](https://github.com/nuwainfo/nuwa-cms)** is the publishing package that Nuwa websites share. It reads the stories, checks their translations, holds the rule that picks a reader's language, writes the files for RSS and search engines, and replaces the site only after a complete build.
+- **[Nuwa CMS](https://github.com/nuwainfo/nuwa-cms)** is the publishing package that Nuwa websites share. It reads the blog posts, checks their translations, holds the rule that picks a reader's language, writes the files for RSS and search engines, and replaces the site only after a complete build.
 - **Cloudflare Pages** hosts the website. It takes the source from GitHub, builds it and publishes it.
 - **The Worker** is a small program that Cloudflare runs when a reader opens a page. It picks the language and sends old addresses to their current page.
 - **GitHub Actions** tests every change.
@@ -42,32 +42,12 @@ English and Traditional Chinese each have their own source. The build converts T
 | --- | --- |
 | Home page copy | `content/<language>/home.yml` |
 | Menu and footer text | `content/<language>/interface.yml` |
-| Stories | `content/<language>/blog/` |
+| Blog posts | Follow the [publishing guide](docs/publishing.md) |
 | Terms and privacy policy | `content/en/pages/` |
 | Plan prices and limits | `data/plans.yml` |
-| Languages, domains, outside links, analytics | `data/site.yml` |
+| Languages, domains, outside links, analytics, number of posts per page | `data/site.yml` |
 | Layout, colours, animation | `templates/`, `static/` |
 | Language choice and redirects | `worker/` |
-
-### Write a story
-
-Add a Markdown file with the same name to `content/en/blog/` and `content/zh-hant/blog/`. Start it with:
-
-```yaml
----
-title: Every customer hears back at once
-slug: customer-support          # The address, the same in both languages
-date: 2024-03-14
-status: published
-description: One sentence about the story.
-line: violet                    # Line colour: teal, blue, violet, crimson or orange
-stops: [Customer writes, Reply goes out, Support gets the email]   # Three stops on the line
-featured: true                  # Show it on the home page
-featured_order: 3               # Its place on the home page
----
-```
-
-Open a pull request. The tests check that the story exists in both languages and that its links work.
 
 ### Update the product documentation
 

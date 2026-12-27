@@ -13,13 +13,15 @@
 </ol>
 {% endmacro %}
 
-{% macro storyRow(story, locale, heading) %}
-<a class="storyRow" href="{{ locale.path }}{{ story.route }}">
-    <div class="storyRow-text">
-        <{{ heading }}>{{ story.metadata.title }}</{{ heading }}>
-        <p>{{ story.metadata.description }}</p>
+{% macro postRow(post, locale, heading) %}
+<a class="postRow" href="{{ locale.path }}{{ post.route }}">
+    <div class="postRow-text">
+        <{{ heading }}>{{ post.metadata.title }}</{{ heading }}>
+        <p>{{ post.metadata.description }}</p>
     </div>
-    {{ routeStrip(story.metadata.stops, story.metadata.line) }}
+    {% if 'stops' in post.metadata %}
+    {{ routeStrip(post.metadata.stops, post.metadata.line) }}
+    {% endif %}
 </a>
 {% endmacro %}
 

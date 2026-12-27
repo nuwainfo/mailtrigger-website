@@ -1,14 +1,14 @@
 """The focused end-to-end test: a new visitor learns what MailTrigger does and heads for sign-up."""
 
 from tests.BrowserTestBase import BrowserTestBase
-from tests.Pages import DocumentationPage, HomePage
+from tests.Pages import HomePage
 
 
 class CoreFlowTest(BrowserTestBase):
     SIGNUP_URL = 'https://app.mailtrigger.app/accounts/signup/'
 
     def testVisitorLearnsAndStarts(self):
-        """A reader in Taiwan opens the site, tries a letter, reads a story and finds the way to sign up."""
+        """A reader in Taiwan opens the site, tries a letter, reads two posts and finds the way to sign up."""
         page = HomePage(self.browser, self.wait, self.baseURL)
 
         page.open('/')
@@ -24,9 +24,9 @@ class CoreFlowTest(BrowserTestBase):
                          'The free plan should show the limits that the app applies')
         self.assertEqual(page.signupTargets, {self.SIGNUP_URL}, 'Every sign-up button should open the app')
 
-        page.follow('.storyRow[href$="/customer-support/"]')
-        self.assertEqual(page.heading, '客戶來信，馬上有回音', 'The story should open from the home page')
+        page.follow('.postRow[href$="/customer-support/"]')
+        self.assertEqual(page.heading, 'MailTrigger 如何改善並自動化我們的客戶支援：LLM 與 AI',
+                         'The post should open from the home page')
 
-        page.follow('.prose a[href^="/doc/Recipes.html"]')
-        documentation = DocumentationPage(self.browser, self.wait, self.baseURL)
-        self.assertEqual(documentation.heading.rstrip('#'), 'Recipes', 'The story should lead to the matching guide')
+        page.follow('.prose a[href$="/internal-notifications/"]')
+        self.assertEqual(page.heading, 'MailTrigger 如何改變我們處理內部通知的方式', 'The post should lead to the previous one')

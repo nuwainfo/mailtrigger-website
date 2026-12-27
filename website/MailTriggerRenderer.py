@@ -3,19 +3,22 @@
 from pathlib import Path
 from urllib.parse import urljoin
 
-from nuwa_cms import Renderer, RobotsFile, SiteFeeds, Sitemap
+from nuwa_cms import Pagination, Renderer, RobotsFile, SiteFeeds, Sitemap
 
 from website.ContentLibrary import ContentLibrary
 from website.Documentation import Documentation
 from website.HeadlineFont import HeadlineFont
 from website.PagesHosting import PagesHosting
 from website.PageTemplates import PageTemplates
+from website.PostBody import PostBody
+from website.PostPictures import PostPictures
 from website.RouteMap import RouteMap
 from website.WebsiteConfig import WebsiteConfig
 
 
 class MailTriggerRenderer(Renderer):
     BLOG_ROUTE = 'blog/'
+    PICTURES = 'content/images'
 
     def __init__(self, root):
         self.root = root
@@ -33,22 +36,39 @@ class MailTriggerRenderer(Renderer):
 
     def _renderHome(self, site, locale):
         copy = self.content.homeCopy(locale)
+        posts = self.content.posts(locale).featured[:self.config.featuredPosts]
 
         return self._writePage(site, 'home.html.j2', locale, '', title=copy['meta']['title'],
                                description=copy['meta']['description'], copy=copy, plans=self.content.plans(),
-                               stories=self.content.stories(locale).featured, mapLayouts=RouteMap.layouts())
+                               posts=posts, mapLayouts=RouteMap.layouts())
 
-    def _renderStories(self, site, locale):
-        stories = self.content.stories(locale).recent
+    def _blogRoute(self, pageNumber):
+        return self.BLOG_ROUTE if pageNumber == 1 else f'{self.BLOG_ROUTE}page/{pageNumber}/'
+
+    def _renderBlogList(self, site, locale, posts):
         blog = self.content.interfaceCopy(locale)['blog']
+        pages = list(Pagination(posts, self.config.postsPerPage).pages)
+        pageRoutes = [self._blogRoute(page.number) for page in pages]
 
-        yield self._writePage(site, 'blog.html.j2', locale, self.BLOG_ROUTE, title=blog['title'],
-                              description=locale.description, stories=stories)
+        for page, route in zip(pages, pageRoutes):
+            title = blog['title'] if page.number == 1 else blog['page'].format(page.number)
+            yield self._writePage(site, 'blog.html.j2', locale, route, title=title, description=locale.description,
+                                  posts=page.items, pageRoutes=pageRoutes)
 
-        for index, story in enumerate(stories):
-            following = stories[(index + 1) % len(stories)]
-            yield self._writePage(site, 'story.html.j2', locale, story.route, title=story.metadata['title'],
-                                  description=story.metadata['description'], story=story, following=following)
+    def _renderPosts(self, site, locale, posts):
+        body = PostBody(locale, posts, PostPictures(self.root / self.PICTURES, site))
+
+        for index, post in enumerate(posts):
+            following = posts[(index + 1) % len(posts)]
+            yield self._writePage(site, 'post.html.j2', locale, post.route, title=post.metadata['title'],
+                                  description=post.metadata['description'], post=post, body=body.render(post),
+                                  following=following)
+
+    def _renderBlog(self, site, locale):
+        posts = self.content.posts(locale).recent
+
+        yield from self._renderBlogList(site, locale, posts)
+        yield from self._renderPosts(site, locale, posts)
 
     def _renderDocuments(self, site, locale):
         for document in self.content.pages(locale):
@@ -64,7 +84,7 @@ class MailTriggerRenderer(Renderer):
                                     description=missing['description'], filename='404.html')
 
     def _renderLocale(self, site, locale):
-        pages = [self._renderHome(site, locale), *self._renderStories(site, locale), self._renderMissing(site, locale)]
+        pages = [self._renderHome(site, locale), *self._renderBlog(site, locale), self._renderMissing(site, locale)]
 
         self._renderDocuments(site, locale)
 
