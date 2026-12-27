@@ -4,7 +4,7 @@
 {% block main %}
 <article class="wrap page reading">
     <header class="postHeader">
-        <h1>{{ title }}</h1>
+        <h1>{{ title|phrases(locale.language) }}</h1>
         <p class="note"><time datetime="{{ post.publishedDate.isoformat() }}">{{ post.publishedDate.isoformat() }}</time></p>
     </header>
     {% if 'stops' in post.metadata %}

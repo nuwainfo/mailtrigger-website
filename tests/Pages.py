@@ -31,6 +31,34 @@ class SitePage:
         return self.browser.execute_script(
             'return document.documentElement.scrollWidth - document.documentElement.clientWidth')
 
+    @property
+    def headlinesWithStrayPunctuation(self):
+        """Return the headlines that have a line starting with a mark that belongs to the line before."""
+        return self.browser.execute_script("""
+            const hasStrayMark = headline => {
+                const texts = document.createTreeWalker(headline, NodeFilter.SHOW_TEXT);
+                let line = null;
+
+                while (texts.nextNode()) {
+                    for (const {0: mark, index} of texts.currentNode.data.matchAll(/\\S/gu)) {
+                        const range = document.createRange();
+                        range.setStart(texts.currentNode, index);
+                        range.setEnd(texts.currentNode, index + mark.length);
+
+                        const box = range.getBoundingClientRect();
+                        if (line !== null && box.top > line.top + line.height / 2 && /[：，。、；！？）」]/.test(mark)) {
+                            return true;
+                        }
+                        line = box;
+                    }
+                }
+
+                return false;
+            };
+
+            return [...document.querySelectorAll('h1, h2, h3')].filter(hasStrayMark).map(node => node.textContent);
+        """)
+
     def sideMargins(self, selector):
         """Return the empty space to the left and right of an element, in pixels."""
         return self.browser.execute_script(

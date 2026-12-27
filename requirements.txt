@@ -5,6 +5,7 @@ Pygments>=2.18,<3
 fonttools[woff]>=4.55,<5
 Pillow>=11,<14
 opencc-python-reimplemented>=0.1.7,<0.2
+budoux>=0.7,<0.12
 Sphinx>=8,<9
 sphinx-book-theme==1.1.4
 pydata-sphinx-theme==0.15.4

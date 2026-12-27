@@ -16,7 +16,7 @@
 {% macro postRow(post, locale, heading) %}
 <a class="postRow" href="{{ locale.path }}{{ post.route }}">
     <div class="postRow-text">
-        <{{ heading }}>{{ post.metadata.title }}</{{ heading }}>
+        <{{ heading }}>{{ post.metadata.title|phrases(locale.language) }}</{{ heading }}>
         <p>{{ post.metadata.description }}</p>
     </div>
     {% if 'stops' in post.metadata %}
