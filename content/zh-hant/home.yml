@@ -82,9 +82,9 @@ concepts:
     - title: 動作可以一站接一站
       body: 前一個動作的結果，下一個動作直接拿來用。先查公司系統，再讓 AI 寫回覆，最後寄出，三站就完成。
 
-stories:
+blog:
   title: 已經在跑的路線
-  read: 看完整故事
+  more: 到部落格看更多
 
 automate:
   title: 程式和 AI 助理也能操作

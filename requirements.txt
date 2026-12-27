@@ -3,6 +3,7 @@ Markdown>=3.7,<4
 PyYAML>=6.0,<7
 Pygments>=2.18,<3
 fonttools[woff]>=4.55,<5
+Pillow>=11,<14
 opencc-python-reimplemented>=0.1.7,<0.2
 Sphinx>=8,<9
 sphinx-book-theme==1.1.4

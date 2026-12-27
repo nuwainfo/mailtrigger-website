@@ -1,5 +1,5 @@
 {% extends 'layout.html.j2' %}
-{% from 'components.html.j2' import routeMap, routeStrip, storyRow %}
+{% from 'components.html.j2' import routeMap, routeStrip, postRow %}
 
 {% block scripts %}
     <script src="/static/js/route-map.js" type="module"></script>
@@ -94,14 +94,15 @@
         </div>
     </section>
 
-    <section class="stop from-blue line-violet" id="stories">
+    <section class="stop from-blue line-violet" id="blog">
         <div class="wrap stop-content">
-            <h2>{{ copy.stories.title }}</h2>
-            <ul class="storyList">
-                {% for story in stories %}
-                <li>{{ storyRow(story, locale, 'h3') }}</li>
+            <h2>{{ copy.blog.title }}</h2>
+            <ul class="postList">
+                {% for post in posts %}
+                <li>{{ postRow(post, locale, 'h3') }}</li>
                 {% endfor %}
             </ul>
+            <p class="postList-more"><a href="{{ locale.path }}blog/">{{ copy.blog.more }}</a></p>
         </div>
     </section>
 

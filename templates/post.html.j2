@@ -1,0 +1,23 @@
+{% extends 'layout.html.j2' %}
+{% from 'components.html.j2' import postRow, routeStrip %}
+
+{% block main %}
+<article class="wrap page">
+    <header class="postHeader">
+        <h1>{{ title }}</h1>
+        <p class="note"><time datetime="{{ post.publishedDate.isoformat() }}">{{ post.publishedDate.isoformat() }}</time></p>
+    </header>
+    {% if 'stops' in post.metadata %}
+    {{ routeStrip(post.metadata.stops, post.metadata.line) }}
+    {% endif %}
+    <div class="prose">
+        {{ body }}
+    </div>
+    <p><a class="button" id="postSignup" href="{{ site.links.signup }}">{{ ui.nav.start }}</a></p>
+</article>
+<aside class="wrap page-next">
+    <h2>{{ ui.blog.next }}</h2>
+    {{ postRow(following, locale, 'h3') }}
+    <p><a href="{{ locale.path }}blog/">{{ ui.blog.back }}</a></p>
+</aside>
+{% endblock %}

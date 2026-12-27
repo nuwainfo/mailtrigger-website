@@ -26,11 +26,11 @@ class PagesHosting:
 
         locale = self.config.locales[self.config.defaultLocale]
 
-        for story in self.content.stories(locale).recent:
-            legacy = story.metadata.get('legacy')
+        for post in self.content.posts(locale).recent:
+            legacy = post.metadata.get('legacy')
             if legacy is not None:
-                redirects[f'/blog/{legacy}.html'] = locale.path + story.route
-                redirects[f'/static/blog/{legacy}.html'] = locale.path + story.route
+                redirects[f'/blog/{legacy}.html'] = locale.path + post.route
+                redirects[f'/static/blog/{legacy}.html'] = locale.path + post.route
 
         return redirects
 
@@ -62,7 +62,7 @@ class PagesHosting:
     def _writeRoutes(self, site):
         """Keep styles, scripts, fonts and images out of the Worker, so that Cloudflare serves them free of charge.
 
-        The folders are listed one by one because /static/blog/ holds earlier story addresses that need a redirect.
+        The folders are listed one by one because /static/blog/ holds earlier post addresses that need a redirect.
         """
         folders = sorted(path for pattern in self.FILE_FOLDERS for path in site.glob(pattern) if path.is_dir())
         routes = {'version': 1, 'include': ['/*'],

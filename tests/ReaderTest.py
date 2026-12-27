@@ -19,36 +19,36 @@ class LanguageTest(BrowserTestBase):
         page.open('/')
         self.assertEqual(page.language, 'en', 'The next visit should keep the chosen language')
 
-    def testSharedStoryOpensInTheReadersLanguage(self):
-        """A reader in Taiwan opens a shared English story in Chinese, then chooses English and keeps it."""
+    def testSharedPostOpensInTheReadersLanguage(self):
+        """A reader in Taiwan opens a shared English post in Chinese, then chooses English and keeps it."""
         page = SitePage(self.browser, self.wait, self.baseURL)
 
         page.open('/blog/flight-alerts/')
-        self.assertEqual(page.path, '/zh-hant/blog/flight-alerts/', 'The story should follow the browser language')
+        self.assertEqual(page.path, '/zh-hant/blog/flight-alerts/', 'The post should follow the browser language')
 
         page.chooseLanguage('en')
-        self.assertEqual(page.path, '/blog/flight-alerts/', 'The same story should open in English')
+        self.assertEqual(page.path, '/blog/flight-alerts/', 'The same post should open in English')
 
         page.open('/blog/customer-support/')
-        self.assertEqual(page.language, 'en', 'The next shared story should keep the chosen language')
+        self.assertEqual(page.language, 'en', 'The next shared post should keep the chosen language')
 
-    def testSimplifiedChineseStoryIsDerived(self):
-        """A reader switches a story to Simplified Chinese, which is converted from the Traditional source."""
+    def testSimplifiedChinesePostIsDerived(self):
+        """A reader switches a post to Simplified Chinese, which is converted from the Traditional source."""
         page = SitePage(self.browser, self.wait, self.baseURL)
         page.open('/zh-hant/blog/multi-domain-email/')
 
         page.chooseLanguage('zh-Hans')
-        self.assertEqual(page.path, '/zh-hans/blog/multi-domain-email/', 'The same story should open')
-        self.assertEqual(page.heading, '三个网域，一个收件匣', 'The title should be in Simplified Chinese')
+        self.assertEqual(page.path, '/zh-hans/blog/multi-domain-email/', 'The same post should open')
+        self.assertEqual(page.heading, '客户如何用 MailTrigger 轻松管理多网域电子邮件', 'The title should be in Simplified Chinese')
 
         links = self.browser.find_elements(By.CSS_SELECTOR, '.prose a[href*="/zh-hant/"]')
-        self.assertEqual(links, [], 'Links inside the story should stay in Simplified Chinese')
+        self.assertEqual(links, [], 'Links inside the post should stay in Simplified Chinese')
 
 
 class PhoneTest(BrowserTestBase):
 
     def testPhoneReaderUsesMenuAndMap(self):
-        """A phone reader sends a letter on the tall map, then opens the menu to reach the stories."""
+        """A phone reader sends a letter on the tall map, then opens the menu to reach the blog."""
         self.useScreen(self.PHONE)
         page = HomePage(self.browser, self.wait, self.baseURL)
         page.open('/zh-hant/')
@@ -60,8 +60,8 @@ class PhoneTest(BrowserTestBase):
         self.browser.execute_script('window.scrollTo({top: 0, behavior: "instant"})')
         page.openMenu()
         page.follow('#siteMenu a[href="/zh-hant/blog/"]')
-        self.assertEqual(page.heading, '文章', 'The menu should open the stories')
-        self.assertEqual(page.overflow, 0, 'The story list should fit the phone')
+        self.assertEqual(page.heading, '部落格', 'The menu should open the blog')
+        self.assertEqual(page.overflow, 0, 'The blog should fit the phone')
 
 
 class LetterJourneyTest(BrowserTestBase):
@@ -81,14 +81,14 @@ class LetterJourneyTest(BrowserTestBase):
 
 class LinkTest(BrowserTestBase):
 
-    def testOldLinksReachTheirStory(self):
-        """Readers who saved links to the earlier blog arrive at the same story, in their language."""
+    def testOldLinksReachTheirPost(self):
+        """Readers who saved links to the earlier blog arrive at the same post, in their language."""
         page = SitePage(self.browser, self.wait, self.baseURL)
 
         for old in ('/blog/realcase_flight.html', '/static/blog/realcase_flight.html'):
             with self.subTest(old=old):
                 page.open(old)
-                self.assertEqual(page.path, '/zh-hant/blog/flight-alerts/', 'The old link should open the story')
+                self.assertEqual(page.path, '/zh-hant/blog/flight-alerts/', 'The old link should open the post')
 
     def testSavedGuideKeepsItsAddress(self):
         """Readers who saved a guide open it at the same address, and its contents page opens too."""

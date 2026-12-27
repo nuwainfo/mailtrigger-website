@@ -3,6 +3,10 @@ site_url: https://www.mailtrigger.net/
 redirected_hosts: [mailtrigger.net, mailtrigger.app, www.mailtrigger.app]   # Lead to the same page at site_url
 default_locale: en
 
+blog:
+  featured_posts: 3    # On the home page
+  posts_per_page: 5    # In the blog list
+
 locales:
   - key: en
     prefix: ''
