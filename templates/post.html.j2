@@ -2,7 +2,7 @@
 {% from 'components.html.j2' import postRow, routeStrip %}
 
 {% block main %}
-<article class="wrap page">
+<article class="wrap page reading">
     <header class="postHeader">
         <h1>{{ title }}</h1>
         <p class="note"><time datetime="{{ post.publishedDate.isoformat() }}">{{ post.publishedDate.isoformat() }}</time></p>
@@ -15,7 +15,7 @@
     </div>
     <p><a class="button" id="postSignup" href="{{ site.links.signup }}">{{ ui.nav.start }}</a></p>
 </article>
-<aside class="wrap page-next">
+<aside class="wrap page-next reading">
     <h2>{{ ui.blog.next }}</h2>
     {{ postRow(following, locale, 'h3') }}
     <p><a href="{{ locale.path }}blog/">{{ ui.blog.back }}</a></p>

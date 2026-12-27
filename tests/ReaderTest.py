@@ -45,6 +45,21 @@ class LanguageTest(BrowserTestBase):
         self.assertEqual(links, [], 'Links inside the post should stay in Simplified Chinese')
 
 
+class WideScreenTest(BrowserTestBase):
+
+    def testTextSitsInTheMiddle(self):
+        """Regression: posts and policies kept to the left of a wide screen and left the right side empty."""
+        self.useScreen((1500, 900))
+        page = SitePage(self.browser, self.wait, self.baseURL)
+
+        for path in ('/zh-hant/blog/flight-alerts/', '/terms/'):
+            with self.subTest(path=path):
+                page.open(path)
+                left, right = page.sideMargins('.prose')
+                self.assertAlmostEqual(left, right, delta=1, msg='The text should have equal space on both sides')
+                self.assertEqual(page.sideMargins('h1')[0], left, 'The title should line up with the text')
+
+
 class PhoneTest(BrowserTestBase):
 
     def testPhoneReaderUsesMenuAndMap(self):

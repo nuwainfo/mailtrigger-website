@@ -31,6 +31,12 @@ class SitePage:
         return self.browser.execute_script(
             'return document.documentElement.scrollWidth - document.documentElement.clientWidth')
 
+    def sideMargins(self, selector):
+        """Return the empty space to the left and right of an element, in pixels."""
+        return self.browser.execute_script(
+            'const box = document.querySelector(arguments[0]).getBoundingClientRect();'
+            'return [box.left, document.documentElement.clientWidth - box.right].map(Math.round)', selector)
+
     def open(self, path):
         self.browser.get(self.baseURL + path)
         self.wait.until(EC.visibility_of_element_located(self.HEADING))
