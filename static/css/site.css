@@ -64,7 +64,7 @@ body {
 :lang(zh) body, body:lang(zh) { line-height: 1.8; }
 
 h1, h2, h3 { margin: 0; font-family: var(--headline); font-weight: 900; line-height: 1.2; text-wrap: balance; }
-h1 { font-size: clamp(2.5rem, 5.6vw, 4.75rem); letter-spacing: -0.02em; line-height: 1.08; }
+h1 { font-size: clamp(min(2.5rem, 11.5vw), 5.6vw, 4.75rem); letter-spacing: -0.02em; line-height: 1.08; }
 h2 { font-size: clamp(1.875rem, 3.6vw, 2.875rem); letter-spacing: -0.01em; }
 h3 { font-size: 1.375rem; line-height: 1.35; }
 h1:lang(zh), h2:lang(zh) { letter-spacing: 0; }
@@ -302,6 +302,7 @@ code { font-family: var(--code); font-size: 0.92em; }
 .prose p { max-width: none; }
 .prose h2 { margin: 1.9em 0 0.6em; font-size: 1.75rem; }
 .prose h3 { margin: 1.6em 0 0.5em; }
+.prose :is(h2, h3) { word-break: normal; }   /* Keeps punctuation with the words before it */
 .prose ul { margin-bottom: 1.2em; padding-left: 1.4em; list-style: disc; }
 .prose ol { margin-bottom: 1.2em; padding-left: 1.5em; list-style: decimal; }
 .prose li { margin-bottom: 0.4em; }
@@ -367,6 +368,7 @@ code { font-family: var(--code); font-size: 0.92em; }
     .traveller { width: 34px; margin-left: -13px; }
 
     .terms > div { grid-template-columns: minmax(0, 1fr); }
+    .fares tbody td { grid-template-columns: 8em minmax(0, 1fr); }
     .columns { grid-template-columns: minmax(0, 1fr); }
     .settings { padding: 20px; }
     .settings .settings-changed { margin-inline: -20px; padding-inline: 20px; }

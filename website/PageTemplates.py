@@ -6,6 +6,8 @@ from markupsafe import Markup
 
 from nuwa_cms import PageSEO
 
+from website.PhraseBreaks import PhraseBreaks
+
 
 class PageTemplates:
     ANALYTICS_PATH = 'static/js/analytics.js'
@@ -26,6 +28,7 @@ class PageTemplates:
         self.environment = Environment(loader=FileSystemLoader(root / 'templates'), autoescape=True,
                                        undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
         self.environment.filters['markdown'] = self.renderMarkdown
+        self.environment.filters['phrases'] = PhraseBreaks.mark
         self.environment.policies['json.dumps_kwargs'] = {'sort_keys': False}  # results are listed in route order
 
     def _socialTags(self, locale, title, description, canonical):

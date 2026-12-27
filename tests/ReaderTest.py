@@ -72,6 +72,21 @@ class ReadingWidthTest(BrowserTestBase):
                 self.assertEqual(page.overflow, 0, 'Nothing should reach past the edge of the phone')
 
 
+class HeadlineTest(BrowserTestBase):
+
+    def testPunctuationStaysWithItsWords(self):
+        """Regression: in some window widths a line of a Chinese headline started with a colon or a full stop."""
+        page = SitePage(self.browser, self.wait, self.baseURL)
+
+        for path, width in (('/zh-hant/', 320), ('/zh-hant/', 460), ('/zh-hant/', 1040),
+                            ('/zh-hant/blog/customer-support/', 580)):
+            with self.subTest(path=path, width=width):
+                self.useScreen((width, 900))
+                page.open(path)
+                self.assertEqual(page.headlinesWithStrayPunctuation, [], 'Every line should start with a word')
+                self.assertEqual(page.overflow, 0, 'The page should fit the window')
+
+
 class PhoneTest(BrowserTestBase):
 
     def testPhoneReaderUsesMenuAndMap(self):
