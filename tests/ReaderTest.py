@@ -45,19 +45,31 @@ class LanguageTest(BrowserTestBase):
         self.assertEqual(links, [], 'Links inside the post should stay in Simplified Chinese')
 
 
-class WideScreenTest(BrowserTestBase):
+class ReadingWidthTest(BrowserTestBase):
+    PAGES = ('/zh-hant/blog/flight-alerts/', '/terms/')
 
-    def testTextSitsInTheMiddle(self):
-        """Regression: posts and policies kept to the left of a wide screen and left the right side empty."""
+    def testTextUsesTheWidthOfTheSite(self):
+        """Regression: posts and policies filled part of a wide screen and left the rest empty."""
         self.useScreen((1500, 900))
         page = SitePage(self.browser, self.wait, self.baseURL)
 
-        for path in ('/zh-hant/blog/flight-alerts/', '/terms/'):
+        for path in self.PAGES:
             with self.subTest(path=path):
                 page.open(path)
-                left, right = page.sideMargins('.prose')
-                self.assertAlmostEqual(left, right, delta=1, msg='The text should have equal space on both sides')
-                self.assertEqual(page.sideMargins('h1')[0], left, 'The title should line up with the text')
+                edges = [page.sideMargins('.brand')[0], page.sideMargins('#headerSignup')[1]]
+                self.assertEqual(page.sideMargins('.prose'), edges, 'The text should line up with the header')
+                self.assertEqual(page.sideMargins('.prose > p'), edges, 'Paragraphs should fill the text area')
+
+    def testTextFillsThePhone(self):
+        """A phone reader gets the full width of the screen, with a small margin on both sides."""
+        self.useScreen(self.PHONE)
+        page = SitePage(self.browser, self.wait, self.baseURL)
+
+        for path in self.PAGES:
+            with self.subTest(path=path):
+                page.open(path)
+                self.assertEqual(page.sideMargins('.prose > p'), [20, 20], 'The text should fill the phone')
+                self.assertEqual(page.overflow, 0, 'Nothing should reach past the edge of the phone')
 
 
 class PhoneTest(BrowserTestBase):
