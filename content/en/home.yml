@@ -1,6 +1,6 @@
 meta:
   title: MailTrigger | Send an email. Consider it done.
-  description: MailTrigger is an email address that gets things done. It reads the mail your systems and customers send, then notifies, replies, forwards or calls other systems by your rules.
+  description: MailTrigger is an email address that gets things done. Automatically notify people, reply, forward mail or trigger other systems using your rules.
 
 hero:
   title: [Send an email., Consider it done.]
